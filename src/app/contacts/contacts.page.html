@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar class="crm-toolbar">
+    <ion-title class="crm-title">
+      <i class="iconoir-briefcase"></i>
+      Pocket CRM
+    </ion-title>
+  </ion-toolbar>
+
+  <!-- Stats row -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-value">{{ stats.total }}</div>
+      <div class="stat-label">Total</div>
+    </div>
+    <div class="stat-card" style="--stat-color: #7c3aed">
+      <div class="stat-value" style="color: #7c3aed">{{ stats.leads }}</div>
+      <div class="stat-label">Leads</div>
+    </div>
+    <div class="stat-card" style="--stat-color: #d97706">
+      <div class="stat-value" style="color: #d97706">{{ stats.prospects }}</div>
+      <div class="stat-label">Prospects</div>
+    </div>
+    <div class="stat-card" style="--stat-color: #059669">
+      <div class="stat-value" style="color: #059669">{{ stats.clients }}</div>
+      <div class="stat-label">Clients</div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <ion-toolbar class="search-toolbar">
+    <ion-searchbar
+      [(ngModel)]="searchQuery"
+      (ionInput)="onSearch($event)"
+      placeholder="Search contacts..."
+      debounce="150"
+      class="crm-search"
+    ></ion-searchbar>
+  </ion-toolbar>
+
+  <!-- Status filters -->
+  <div class="filter-chips">
+    <button
+      *ngFor="let f of statusFilters"
+      class="filter-chip"
+      [class.active]="activeStatus === f.key"
+      (click)="setStatus(f.key)"
+    >{{ f.label }}</button>
+  </div>
+</ion-header>
+
+<ion-content>
+  <!-- Contact list -->
+  <div class="contact-list" *ngIf="results.length > 0">
+    <div
+      *ngFor="let c of results"
+      class="contact-row crm-card"
+      (click)="openContact(c.id)"
+    >
+      <div class="avatar" [style.background]="c.avatarColor">{{ initials(c.name) }}</div>
+
+      <div class="contact-info">
+        <div class="contact-name">{{ c.name }}</div>
+        <div class="contact-sub" *ngIf="c.company || c.jobTitle">
+          {{ c.jobTitle }}{{ c.jobTitle && c.company ? ' · ' : '' }}{{ c.company }}
+        </div>
+        <div class="contact-meta">
+          <span
+            class="status-pill"
+            [style.background]="statusConfig[c.status].bg"
+            [style.color]="statusConfig[c.status].color"
+          >
+            <i [class]="statusConfig[c.status].icon"></i>
+            {{ statusConfig[c.status].label }}
+          </span>
+          <span class="time-ago">{{ timeAgo(c.updatedAt) }}</span>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <i class="iconoir-nav-arrow-right arrow-icon"></i>
+        <div class="follow-badge" *ngIf="c.followUpDate">
+          <i class="iconoir-bell-notification"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="results.length === 0">
+    <i class="iconoir-group"></i>
+    <h3>{{ searchQuery ? 'No results' : 'No contacts yet' }}</h3>
+    <p>{{ searchQuery ? 'Try a different search or filter' : 'Tap + to add your first contact' }}</p>
+  </div>
+
+  <!-- FAB -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="addContact()" color="primary">
+      <i class="iconoir-plus" style="font-size: 26px; color: white;"></i>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

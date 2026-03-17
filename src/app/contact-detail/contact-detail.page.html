@@ -1,0 +1,186 @@
+<ion-header>
+  <ion-toolbar class="detail-toolbar">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" fill="clear" class="back-btn">
+        <i class="iconoir-arrow-left"></i>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="editContact()" fill="clear" class="action-btn">
+        <i class="iconoir-edit-pencil"></i>
+      </ion-button>
+      <ion-button (click)="deleteContact()" fill="clear" class="action-btn danger">
+        <i class="iconoir-trash"></i>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="contact">
+
+  <!-- Hero header -->
+  <div class="hero" [style.background]="contact.avatarColor">
+    <div class="avatar avatar-lg">{{ initials(contact.name) }}</div>
+    <h1 class="hero-name">{{ contact.name }}</h1>
+    <div class="hero-sub" *ngIf="contact.jobTitle || contact.company">
+      {{ contact.jobTitle }}{{ contact.jobTitle && contact.company ? ' · ' : '' }}{{ contact.company }}
+    </div>
+    <span
+      class="status-pill hero-status"
+      [style.background]="'rgba(255,255,255,0.25)'"
+      [style.color]="'#fff'"
+    >
+      <i [class]="statusConfig[contact.status].icon"></i>
+      {{ statusConfig[contact.status].label }}
+    </span>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="quick-actions" *ngIf="contact.phone || contact.email">
+    <a
+      *ngIf="contact.phone"
+      [href]="'tel:' + contact.phone"
+      class="quick-action"
+    >
+      <div class="qa-icon" style="background: #d1fae5;">
+        <i class="iconoir-phone" style="color: #059669;"></i>
+      </div>
+      <span>Call</span>
+    </a>
+    <a
+      *ngIf="contact.phone"
+      [href]="waLink(contact.phone)"
+      class="quick-action"
+    >
+      <div class="qa-icon" style="background: #dcfce7;">
+        <i class="iconoir-chat-bubble" style="color: #16a34a;"></i>
+      </div>
+      <span>WhatsApp</span>
+    </a>
+    <a
+      *ngIf="contact.email"
+      [href]="'mailto:' + contact.email"
+      class="quick-action"
+    >
+      <div class="qa-icon" style="background: #dbeafe;">
+        <i class="iconoir-mail" style="color: #2563eb;"></i>
+      </div>
+      <span>Email</span>
+    </a>
+  </div>
+
+  <!-- Info card -->
+  <div class="crm-card info-card">
+    <div class="info-row" *ngIf="contact.email">
+      <i class="iconoir-mail info-icon"></i>
+      <div>
+        <div class="info-label">Email</div>
+        <div class="info-value">{{ contact.email }}</div>
+      </div>
+    </div>
+    <div class="info-row" *ngIf="contact.phone">
+      <i class="iconoir-phone info-icon"></i>
+      <div>
+        <div class="info-label">Phone</div>
+        <div class="info-value">{{ contact.phone }}</div>
+      </div>
+    </div>
+    <div class="info-row" *ngIf="contact.followUpDate">
+      <i class="iconoir-calendar info-icon"
+         [style.color]="followUpStatus(contact.followUpDate) === 'overdue' ? '#dc2626' : followUpStatus(contact.followUpDate) === 'today' ? '#d97706' : '#6366f1'"
+      ></i>
+      <div>
+        <div class="info-label">Follow-up</div>
+        <div class="info-value follow-up-value"
+             [class.overdue]="followUpStatus(contact.followUpDate) === 'overdue'"
+             [class.today]="followUpStatus(contact.followUpDate) === 'today'"
+        >
+          {{ formatDate(contact.followUpDate) }}
+          <span class="follow-badge-text" *ngIf="followUpStatus(contact.followUpDate) !== 'upcoming'">
+            ({{ followUpStatus(contact.followUpDate) }})
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="info-row" *ngIf="contact.tags.length">
+      <i class="iconoir-tag info-icon"></i>
+      <div>
+        <div class="info-label">Tags</div>
+        <div class="tags-row">
+          <span class="tag" *ngFor="let t of contact.tags">#{{ t }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="info-row last">
+      <i class="iconoir-clock info-icon"></i>
+      <div>
+        <div class="info-label">Added</div>
+        <div class="info-value">{{ formatDate(contact.createdAt) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes section -->
+  <div class="section-label">Activity & Notes</div>
+
+  <!-- Add note -->
+  <div class="crm-card add-note-card">
+    <div *ngIf="!showNoteInput" class="note-trigger" (click)="showNoteInput = true">
+      <i class="iconoir-plus-circle"></i>
+      <span>Add note, call, email or meeting...</span>
+    </div>
+
+    <div *ngIf="showNoteInput" class="note-input-area">
+      <div class="note-type-row">
+        <button
+          *ngFor="let t of noteTypes"
+          class="note-type-btn"
+          [class.selected]="newNoteType === t"
+          (click)="newNoteType = t"
+          [style.--type-color]="noteConfig[t].color"
+        >
+          <i [class]="noteConfig[t].icon"></i>
+          {{ noteConfig[t].label }}
+        </button>
+      </div>
+      <textarea
+        [(ngModel)]="newNoteText"
+        class="note-textarea"
+        placeholder="Write something..."
+        rows="3"
+        autofocus
+      ></textarea>
+      <div class="note-actions">
+        <button class="note-cancel" (click)="showNoteInput = false; newNoteText = ''">Cancel</button>
+        <button class="note-save" (click)="addNote()" [disabled]="!newNoteText.trim()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes list -->
+  <div class="notes-list" *ngIf="contact.notes.length > 0">
+    <div *ngFor="let note of contact.notes" class="note-item crm-card">
+      <div class="note-header">
+        <div class="note-type-badge" [style.background]="noteConfig[note.type].color + '18'" [style.color]="noteConfig[note.type].color">
+          <i [class]="noteConfig[note.type].icon"></i>
+          {{ noteConfig[note.type].label }}
+        </div>
+        <div class="note-meta">
+          <span class="note-time">{{ timeAgo(note.createdAt) }}</span>
+          <button class="note-delete" (click)="deleteNote(note.id)">
+            <i class="iconoir-trash"></i>
+          </button>
+        </div>
+      </div>
+      <p class="note-content">{{ note.content }}</p>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="contact.notes.length === 0 && !showNoteInput">
+    <i class="iconoir-notes"></i>
+    <h3>No activity yet</h3>
+    <p>Add a note, log a call or record a meeting</p>
+  </div>
+
+  <div style="height: 40px;"></div>
+</ion-content>

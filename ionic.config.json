@@ -1,0 +1,7 @@
+{
+  "name": "pocket-crm",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

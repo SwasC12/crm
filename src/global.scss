@@ -1,0 +1,130 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+// Iconoir icons
+@import "iconoir/css/iconoir.css";
+
+// Global resets & typography
+* { box-sizing: border-box; }
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+// Iconoir sizing helper
+i[class^="iconoir-"],
+i[class*=" iconoir-"] {
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+// Tab icon sizing
+.tab-icon {
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+// Status pill
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+// Avatar circle
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.avatar-sm {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+
+.avatar-lg {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+// Card
+.crm-card {
+  background: var(--crm-surface);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 8px rgba(0,0,0,0.04);
+  margin-bottom: 10px;
+}
+
+// Stat card
+.stat-card {
+  background: var(--crm-surface);
+  border-radius: 14px;
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ion-color-primary);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--crm-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+// Empty state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 32px;
+  color: var(--crm-muted);
+
+  i { font-size: 56px; margin-bottom: 16px; opacity: 0.4; }
+  h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; color: #475569; }
+  p  { margin: 0; font-size: 14px; line-height: 1.5; }
+}
+
+// Divider
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--crm-muted);
+  padding: 16px 16px 8px;
+}

@@ -1,0 +1,237 @@
+.detail-toolbar {
+  --background: transparent;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+}
+
+.back-btn, .action-btn {
+  --color: #fff;
+  i { font-size: 22px; }
+}
+
+.action-btn.danger { --color: #fca5a5; }
+
+.hero {
+  padding: 70px 24px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar.avatar-lg {
+  border: 3px solid rgba(255,255,255,0.3);
+}
+
+.hero-name {
+  margin: 4px 0 0;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.hero-sub {
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+}
+
+.hero-status {
+  font-size: 13px;
+  padding: 5px 14px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  i { font-size: 13px; }
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--ion-background-color);
+}
+
+.quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.qa-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  i { font-size: 22px; }
+}
+
+.info-card { margin: 0 12px 10px; padding: 4px 16px; }
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+  &.last { border-bottom: none; }
+}
+
+.info-icon {
+  font-size: 20px;
+  color: var(--ion-color-primary);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.info-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+
+.info-value { font-size: 14px; color: #1e293b; }
+
+.follow-up-value {
+  &.overdue { color: #dc2626; font-weight: 700; }
+  &.today   { color: #d97706; font-weight: 700; }
+}
+
+.follow-badge-text { font-size: 12px; margin-left: 4px; }
+
+.tags-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+
+.tag {
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.add-note-card { margin: 0 12px 10px; }
+
+.note-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 14px;
+  i { font-size: 22px; color: var(--ion-color-primary); }
+}
+
+.note-type-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+
+.note-type-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  i { font-size: 14px; }
+
+  &.selected {
+    background: var(--type-color, var(--ion-color-primary));
+    border-color: var(--type-color, var(--ion-color-primary));
+    color: #fff;
+    i { color: #fff; }
+  }
+}
+
+.note-textarea {
+  width: 100%;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #1e293b;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  &:focus { border-color: var(--ion-color-primary); }
+}
+
+.note-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+.note-cancel {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.note-save {
+  background: var(--ion-color-primary);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  &:disabled { opacity: 0.4; }
+}
+
+.notes-list { padding: 0 12px; }
+
+.note-item { padding: 12px 14px; }
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.note-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  i { font-size: 13px; }
+}
+
+.note-meta { display: flex; align-items: center; gap: 8px; }
+.note-time { font-size: 11px; color: #94a3b8; }
+
+.note-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #cbd5e1;
+  padding: 0;
+  display: flex;
+  i { font-size: 16px; }
+  &:active { color: #ef4444; }
+}
+
+.note-content {
+  margin: 0;
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.5;
+}

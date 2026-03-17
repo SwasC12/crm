@@ -1,0 +1,106 @@
+<ion-header>
+  <ion-toolbar class="crm-toolbar">
+    <ion-title class="crm-title">
+      <i class="iconoir-bell"></i>
+      Follow-ups
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Overdue -->
+  <ng-container *ngIf="overdue.length > 0">
+    <div class="section-label" style="color: #dc2626;">
+      <i class="iconoir-warning-triangle"></i>
+      Overdue ({{ overdue.length }})
+    </div>
+    <div class="follow-list" *ngFor="let c of overdue">
+      <div class="follow-row crm-card overdue-card" (click)="open(c.id)">
+        <div class="avatar" [style.background]="c.avatarColor">{{ initials(c.name) }}</div>
+        <div class="follow-info">
+          <div class="follow-name">{{ c.name }}</div>
+          <div class="follow-company" *ngIf="c.company">{{ c.company }}</div>
+          <div class="follow-date overdue-text">
+            <i class="iconoir-calendar"></i>
+            {{ formatDate(c.followUpDate!) }}
+          </div>
+        </div>
+        <div class="follow-right">
+          <span class="status-pill"
+            [style.background]="statusConfig[c.status].bg"
+            [style.color]="statusConfig[c.status].color">
+            {{ statusConfig[c.status].label }}
+          </span>
+          <i class="iconoir-nav-arrow-right arrow-icon"></i>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Today -->
+  <ng-container *ngIf="today.length > 0">
+    <div class="section-label" style="color: #d97706;">
+      <i class="iconoir-sun-light"></i>
+      Today ({{ today.length }})
+    </div>
+    <div class="follow-list" *ngFor="let c of today">
+      <div class="follow-row crm-card today-card" (click)="open(c.id)">
+        <div class="avatar" [style.background]="c.avatarColor">{{ initials(c.name) }}</div>
+        <div class="follow-info">
+          <div class="follow-name">{{ c.name }}</div>
+          <div class="follow-company" *ngIf="c.company">{{ c.company }}</div>
+          <div class="follow-date today-text">
+            <i class="iconoir-calendar"></i>
+            Today
+          </div>
+        </div>
+        <div class="follow-right">
+          <span class="status-pill"
+            [style.background]="statusConfig[c.status].bg"
+            [style.color]="statusConfig[c.status].color">
+            {{ statusConfig[c.status].label }}
+          </span>
+          <i class="iconoir-nav-arrow-right arrow-icon"></i>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Upcoming -->
+  <ng-container *ngIf="upcoming.length > 0">
+    <div class="section-label">
+      <i class="iconoir-calendar"></i>
+      Upcoming ({{ upcoming.length }})
+    </div>
+    <div class="follow-list" *ngFor="let c of upcoming">
+      <div class="follow-row crm-card" (click)="open(c.id)">
+        <div class="avatar" [style.background]="c.avatarColor">{{ initials(c.name) }}</div>
+        <div class="follow-info">
+          <div class="follow-name">{{ c.name }}</div>
+          <div class="follow-company" *ngIf="c.company">{{ c.company }}</div>
+          <div class="follow-date">
+            <i class="iconoir-calendar"></i>
+            {{ formatDate(c.followUpDate!) }}
+          </div>
+        </div>
+        <div class="follow-right">
+          <span class="status-pill"
+            [style.background]="statusConfig[c.status].bg"
+            [style.color]="statusConfig[c.status].color">
+            {{ statusConfig[c.status].label }}
+          </span>
+          <i class="iconoir-nav-arrow-right arrow-icon"></i>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="total === 0">
+    <i class="iconoir-bell-off"></i>
+    <h3>No follow-ups</h3>
+    <p>Set a follow-up date on any contact to track it here</p>
+  </div>
+
+</ion-content>

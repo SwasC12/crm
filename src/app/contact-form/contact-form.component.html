@@ -1,0 +1,112 @@
+<div class="form-sheet">
+  <!-- Handle -->
+  <div class="sheet-handle"></div>
+
+  <!-- Header -->
+  <div class="sheet-header">
+    <button class="header-btn" (click)="cancel()">
+      <i class="iconoir-xmark"></i>
+    </button>
+    <h2>{{ isEdit ? 'Edit Contact' : 'New Contact' }}</h2>
+    <button class="header-btn save-btn" (click)="save()" [disabled]="!isValid">
+      <i class="iconoir-check"></i>
+    </button>
+  </div>
+
+  <!-- Form body -->
+  <div class="form-body">
+
+    <!-- Name -->
+    <div class="field-group">
+      <div class="field">
+        <i class="iconoir-user field-icon"></i>
+        <input
+          [(ngModel)]="name"
+          placeholder="Full name *"
+          autocomplete="off"
+          class="field-input"
+        />
+      </div>
+      <div class="field">
+        <i class="iconoir-building field-icon"></i>
+        <input
+          [(ngModel)]="company"
+          placeholder="Company"
+          autocomplete="off"
+          class="field-input"
+        />
+      </div>
+      <div class="field last">
+        <i class="iconoir-briefcase field-icon"></i>
+        <input
+          [(ngModel)]="jobTitle"
+          placeholder="Job title"
+          autocomplete="off"
+          class="field-input"
+        />
+      </div>
+    </div>
+
+    <!-- Contact info -->
+    <div class="field-group">
+      <div class="field">
+        <i class="iconoir-mail field-icon"></i>
+        <input
+          [(ngModel)]="email"
+          type="email"
+          placeholder="Email"
+          autocomplete="off"
+          class="field-input"
+        />
+      </div>
+      <div class="field last">
+        <i class="iconoir-phone field-icon"></i>
+        <input
+          [(ngModel)]="phone"
+          type="tel"
+          placeholder="Phone"
+          autocomplete="off"
+          class="field-input"
+        />
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="field-group">
+      <div class="field last">
+        <i class="iconoir-sparks field-icon"></i>
+        <div class="status-row">
+          <button
+            *ngFor="let s of statuses"
+            class="status-option"
+            [class.selected]="status === s"
+            (click)="status = s"
+          >{{ statusLabels[s] }}</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Follow-up & tags -->
+    <div class="field-group">
+      <div class="field">
+        <i class="iconoir-calendar field-icon"></i>
+        <input
+          [(ngModel)]="followUpDate"
+          type="date"
+          class="field-input"
+          placeholder="Follow-up date"
+        />
+      </div>
+      <div class="field last">
+        <i class="iconoir-tag field-icon"></i>
+        <input
+          [(ngModel)]="tagsRaw"
+          placeholder="Tags (comma separated)"
+          autocomplete="off"
+          class="field-input"
+        />
+      </div>
+    </div>
+
+  </div>
+</div>
