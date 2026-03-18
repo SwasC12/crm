@@ -14,6 +14,7 @@ import { ContactFormComponent } from '../contact-form/contact-form.component';
 export class ContactsPage {
   searchQuery = '';
   activeStatus: ContactStatus | 'all' = 'all';
+  sortMode: 'recent' | 'az' = 'recent';
   results: Contact[] = [];
   stats = { total: 0, leads: 0, prospects: 0, clients: 0, followUps: 0 };
 
@@ -52,12 +53,34 @@ export class ContactsPage {
     this.runSearch();
   }
 
+  toggleSort() {
+    this.sortMode = this.sortMode === 'recent' ? 'az' : 'recent';
+    this.runSearch();
+  }
+
   runSearch() {
-    this.results = this.crm.search(this.searchQuery, this.activeStatus);
+    this.results = this.crm.search(this.searchQuery, this.activeStatus, this.sortMode);
   }
 
   openContact(id: string) {
     this.router.navigate(['/contact', id]);
+  }
+
+  toggleStar(id: string, event: Event) {
+    event.stopPropagation();
+    this.crm.toggleStar(id);
+    this.refresh();
+  }
+
+  exportContacts() {
+    const data = this.crm.exportContacts();
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `pocket-crm-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   async addContact() {

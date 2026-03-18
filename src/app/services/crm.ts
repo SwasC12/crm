@@ -47,17 +47,35 @@ export class CrmService {
       .sort((a, b) => new Date(a.followUpDate!).getTime() - new Date(b.followUpDate!).getTime());
   }
 
-  search(query: string, status?: ContactStatus | 'all'): Contact[] {
+  search(query: string, status?: ContactStatus | 'all', sortMode: 'recent' | 'az' = 'recent'): Contact[] {
     const q = query.toLowerCase().trim();
     let list = this.contacts;
     if (status && status !== 'all') list = list.filter(c => c.status === status);
-    if (!q) return list;
-    return list.filter(c =>
-      c.name.toLowerCase().includes(q) ||
-      c.company?.toLowerCase().includes(q) ||
-      c.email?.toLowerCase().includes(q) ||
-      c.tags.some(t => t.toLowerCase().includes(q))
-    );
+    if (q) {
+      list = list.filter(c =>
+        c.name.toLowerCase().includes(q) ||
+        c.company?.toLowerCase().includes(q) ||
+        c.email?.toLowerCase().includes(q) ||
+        c.tags.some(t => t.toLowerCase().includes(q))
+      );
+    }
+    return [...list].sort((a, b) => {
+      if (a.starred && !b.starred) return -1;
+      if (!a.starred && b.starred) return 1;
+      if (sortMode === 'az') return a.name.localeCompare(b.name);
+      return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+    });
+  }
+
+  toggleStar(id: string): void {
+    const idx = this.contacts.findIndex(c => c.id === id);
+    if (idx === -1) return;
+    this.contacts[idx] = { ...this.contacts[idx], starred: !this.contacts[idx].starred };
+    this.persist();
+  }
+
+  exportContacts(): string {
+    return JSON.stringify(this.contacts, null, 2);
   }
 
   getStats() {

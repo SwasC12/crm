@@ -34,6 +34,7 @@ export interface Contact {
   notes: CrmNote[];
   followUpDate?: string;
   avatarColor: string;
+  starred?: boolean;
   createdAt: string;
   updatedAt: string;
 }

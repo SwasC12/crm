@@ -1,9 +1,17 @@
 <ion-header>
   <ion-toolbar class="crm-toolbar">
     <ion-title class="crm-title">
-      <i class="iconoir-briefcase"></i>
+      <img src="assets/icon/logo.svg" class="crm-logo-img" alt="">
       Pocket CRM
     </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="header-icon-btn" (click)="toggleSort()" [title]="sortMode === 'az' ? 'Sort: A→Z (tap for Recent)' : 'Sort: Recent (tap for A→Z)'">
+        <span class="sort-label" [class.active]="sortMode === 'az'">{{ sortMode === 'az' ? 'A→Z' : 'Recent' }}</span>
+      </ion-button>
+      <ion-button fill="clear" class="header-icon-btn" (click)="exportContacts()" title="Export contacts as JSON">
+        <i class="iconoir-download header-icon"></i>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 
   <!-- Stats row -->
@@ -77,6 +85,9 @@
       </div>
 
       <div class="contact-right">
+        <button class="star-btn" [class.starred]="c.starred" (click)="toggleStar(c.id, $event)">
+          <i class="iconoir-star"></i>
+        </button>
         <i class="iconoir-nav-arrow-right arrow-icon"></i>
         <div class="follow-badge" *ngIf="c.followUpDate">
           <i class="iconoir-bell-notification"></i>

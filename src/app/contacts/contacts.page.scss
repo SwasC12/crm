@@ -9,7 +9,40 @@
   gap: 8px;
   font-weight: 800;
   font-size: 18px;
-  i { font-size: 20px; }
+}
+
+.crm-logo-img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.header-icon-btn {
+  --color: rgba(255,255,255,0.75);
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+.header-icon {
+  font-size: 20px;
+}
+
+.sort-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.3px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  transition: all 0.15s;
+
+  &.active {
+    color: #fff;
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.1);
+  }
 }
 
 .stats-row {
@@ -149,4 +182,24 @@
   align-items: center;
   justify-content: center;
   i { font-size: 11px; color: #d97706; }
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  transition: color 0.15s, transform 0.1s;
+  i { font-size: 17px; }
+
+  &.starred {
+    color: #f59e0b;
+    i { text-shadow: 0 0 6px rgba(245,158,11,0.4); }
+  }
+
+  &:active { transform: scale(1.2); }
 }

@@ -79,6 +79,11 @@ export class ContactDetailPage {
     this.contact = this.crm.getById(this.contact!.id);
   }
 
+  toggleStar() {
+    this.crm.toggleStar(this.contact!.id);
+    this.contact = this.crm.getById(this.contact!.id);
+  }
+
   waLink(phone: string): string {
     return 'https://wa.me/' + phone.replace(/ /g, '');
   }

@@ -6,6 +6,9 @@
       </ion-button>
     </ion-buttons>
     <ion-buttons slot="end">
+      <ion-button (click)="toggleStar()" fill="clear" class="action-btn" [class.starred]="contact?.starred">
+        <i class="iconoir-star"></i>
+      </ion-button>
       <ion-button (click)="editContact()" fill="clear" class="action-btn">
         <i class="iconoir-edit-pencil"></i>
       </ion-button>
